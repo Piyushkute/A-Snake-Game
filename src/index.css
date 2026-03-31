@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-tron-blue: #6fc3df;
+  --color-tron-orange: #ff9d00;
+  --color-tron-grid: #1a2a3a;
+  --font-tron: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: #02050a;
+  color: var(--color-tron-blue);
+  font-family: var(--font-tron);
+  overflow: hidden;
+}
+
+.tron-grid {
+  background-image: 
+    linear-gradient(var(--color-tron-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-tron-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.tron-glow-blue {
+  box-shadow: 0 0 10px var(--color-tron-blue), 0 0 20px rgba(111, 195, 223, 0.3);
+  border: 1px solid var(--color-tron-blue);
+}
+
+.tron-glow-orange {
+  box-shadow: 0 0 10px var(--color-tron-orange), 0 0 20px rgba(255, 157, 0, 0.3);
+  border: 1px solid var(--color-tron-orange);
+}
+
+.tron-text-glow {
+  text-shadow: 0 0 8px var(--color-tron-blue);
+}
+
+.tron-button {
+  background: transparent;
+  color: var(--color-tron-blue);
+  border: 1px solid var(--color-tron-blue);
+  padding: 10px 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tron-button:hover {
+  background: var(--color-tron-blue);
+  color: #02050a;
+  box-shadow: 0 0 20px var(--color-tron-blue);
+}
+
+.tron-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.5s;
+}
+
+.tron-button:hover::after {
+  left: 100%;
+}
